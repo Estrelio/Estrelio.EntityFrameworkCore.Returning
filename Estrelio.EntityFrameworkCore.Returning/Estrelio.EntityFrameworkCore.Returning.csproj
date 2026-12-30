@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <PackageId>Estrelio.EntityFrameworkCore.Returning</PackageId>
+        <version>0.0.1</version>
+        <authors>TabooSun</authors>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <Description>Updates rows with EF Core and returns them in one round trip (PostgreSQL 18)</Description>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <!-- Estrelio.Linter sets a path without a name, which keeps the comments out of the package. Empty means the default. -->
+        <DocumentationFile></DocumentationFile>
+        <RepositoryUrl>https://github.com/Estrelio/Estrelio.EntityFrameworkCore.Returning</RepositoryUrl>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- The floor is the first 11.0 release, so that a consumer on an older EF Core 11 patch gets no downgrade error. -->
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
+        <PackageReference Include="Estrelio.Linter" Version="0.0.7">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+</Project>
